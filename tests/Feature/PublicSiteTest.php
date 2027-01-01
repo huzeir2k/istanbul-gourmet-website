@@ -17,6 +17,14 @@ class PublicSiteTest extends TestCase
         $this->get('/shop')->assertOk();
     }
 
+    public function test_links_are_secure_behind_the_host_proxy(): void
+    {
+        $this->get('http://shop.example/', ['X-Forwarded-Proto' => 'https'])
+            ->assertOk()
+            ->assertSee('rel="canonical" href="https://shop.example', false)
+            ->assertDontSee('http://shop.example', false);
+    }
+
     public function test_structured_data_is_valid_json(): void
     {
         // Blade treats an unescaped @context as a directive, which breaks the page.
