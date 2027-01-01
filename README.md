@@ -1,41 +1,63 @@
 # Istanbul Gourmet Market
 
-![Istanbul Gourmet Logo](./public/istanbul-gourmet-logo.png)
+The website of Istanbul Gourmet Market, a Turkish and Balkan grocery at 6640 Tecumseh Rd E in Windsor, Ontario. It shows what the store carries, tells its story, and gets people to the shop or on the phone.
 
----
+<p align="center">
+  <img src="docs/screenshots/home.webp" alt="Home page: a patterned bazaar arch looking out on the Bosphorus, beside the headline A little of Istanbul on Tecumseh Road" width="720">
+</p>
 
-## Overview
+## What it does
 
-This project is a **Laravel + Vue.js application** that combines powerful backend capabilities with a modern, dynamic frontend. It leverages Laravel's robust routing, authentication, and database features, while Vue.js provides a reactive user interface for an enhanced user experience.
+- **Two pages.** A home page with the store's story, featured products and directions, and a Shelves page with everything the shop carries. The old About, Contact and product pages redirect to the right place.
+- **Four languages.** English, French, Turkish and Bosnian. The choice is remembered on the visitor's device, and product and department names are translated too.
+- **Shelves by department.** Products are loaded from the site's own product list and can be filtered by department, such as bakery, drinks, sweets and pantry. Each one is drawn as an illustration in an arched niche.
+- **An animated bazaar scene.** The arch on the home page is built in layers and moves with GSAP as the page scrolls. Visitors who ask their system for less motion get a still picture.
+- **Ways to reach the shop.** Tap-to-call, email, and directions that open in Google Maps.
+- **Search-friendly.** Each page includes the store's details as structured data for search engines.
 
----
+<p align="center">
+  <img src="docs/screenshots/shelves.webp" alt="Shelves page: department filters above illustrated products such as börek, baklava, Turkish coffee and Turkish tea" width="720">
+</p>
 
-## About Istanbul Gourmet
+## Built with
 
-**Istanbul Gourmet Market** is a specialty store offering a curated selection of high-quality products. The market features imported goods directly from Turkey alongside locally sourced items, delivering a unique mix of authenticity and freshness.
+| Part | Tools |
+|---|---|
+| Backend | Laravel 13, PHP 8.3 |
+| Frontend | Vue 3, GSAP, Tailwind CSS |
+| Build | Vite 8 |
+| Tests | PHPUnit |
 
-The brand emphasizes tradition, quality, and a connection to Turkish culture while appealing to the local community.
+## Run it
 
----
+You need PHP 8.3, Composer, Node.js and a MySQL database.
 
-## Tech Stack
+```bash
+composer install
+npm install
 
-- **Backend**: Laravel (PHP framework)  
-- **Frontend**: Vue.js (progressive JavaScript framework)  
-- **Bundler**: Vite  
-- **Styling**: Tailwind CSS (optional depending on customization)  
+# Create a .env file with your database settings, then:
+php artisan key:generate
+php artisan migrate --seed   # adds sample departments and products
 
----
+npm run dev                  # in one terminal
+php artisan serve            # in another, then open http://localhost:8000
+```
 
-## Features
+## Test it
 
-- Full Laravel backend with authentication, routing, and API endpoints  
-- Vue.js integration for modern reactive UI components  
-- Scalable architecture for adding new features and pages  
-- Extensible design suitable for both e-commerce and content-driven functionality  
+```bash
+php artisan test
+```
 
----
+The tests check that the public pages load, that links stay on https behind the host's proxy, that the structured data is valid, that old pages redirect, and that the product list hides inactive products.
 
-### License
+## Change the shop's details
 
-This project is licensed under the MIT License.
+The phone number, email, map link and opening hours are in `resources/js/config/shop.js`. Leave a value as `null` until the owner confirms it, and the page shows wording that is still true without it, such as "Call for today's hours".
+
+All text on the site, in every language, is in `resources/js/i18n/messages.js`. The French, Turkish and Bosnian should be checked by native speakers before launch.
+
+## License
+
+MIT
