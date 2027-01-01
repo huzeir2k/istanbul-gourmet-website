@@ -52,4 +52,9 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/');
     }
+
+    public function test_dashboard_can_be_rendered_after_login(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertOk();
+    }
 }
