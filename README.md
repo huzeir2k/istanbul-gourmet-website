@@ -1,5 +1,7 @@
 # Istanbul Gourmet Market
 
+[![CI](https://github.com/huzeir2k/istanbul-gourmet-website/actions/workflows/ci.yml/badge.svg)](https://github.com/huzeir2k/istanbul-gourmet-website/actions/workflows/ci.yml)
+
 The website of Istanbul Gourmet Market, a Turkish and Balkan grocery at 6640 Tecumseh Rd E in Windsor, Ontario. It shows what the store carries, tells its story, and gets people to the shop or on the phone.
 
 <p align="center">
@@ -47,10 +49,11 @@ php artisan serve            # in another, then open http://localhost:8000
 ## Test it
 
 ```bash
+npm run build      # the pages load the built scripts and styles
 php artisan test
 ```
 
-The tests check that the public pages load, that links stay on https behind the host's proxy, that the structured data is valid, that old pages redirect, and that the product list hides inactive products.
+The tests check that the public pages load, that links stay on https behind the host's proxy, that the structured data is valid, that old pages redirect, and that the product list can be searched, filtered and sorted, hides inactive products, and returns at most 100 products a page. GitHub Actions runs them on every push and pull request.
 
 ## Change the shop's details
 
