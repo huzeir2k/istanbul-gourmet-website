@@ -35,14 +35,14 @@
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "GroceryStore",
+      "@@context": "https://schema.org",
+      "@@type": "GroceryStore",
       "name": "Istanbul Gourmet Market",
       "description": "Turkish and Balkan groceries",
       "url": "{{ url('/') }}",
       "telephone": "+1 (226) 220-9492",
       "address": {
-        "@type": "PostalAddress",
+        "@@type": "PostalAddress",
         "streetAddress": "6640 Tecumseh Rd E, Unit 140",
         "addressLocality": "Windsor",
         "addressRegion": "ON",

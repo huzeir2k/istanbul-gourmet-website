@@ -211,4 +211,16 @@ return [
 
     'partitioned' => false,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Session Serialization
+    |--------------------------------------------------------------------------
+    |
+    | JSON cannot carry PHP objects, which protects the app from object
+    | injection if APP_KEY ever leaks.
+    |
+    */
+
+    'serialization' => 'json',
+
 ];
