@@ -17,6 +17,16 @@ class PublicSiteTest extends TestCase
         $this->get('/shop')->assertOk();
     }
 
+    public function test_structured_data_is_valid_json(): void
+    {
+        // Blade treats an unescaped @context as a directive, which breaks the page.
+        preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $this->get('/')->getContent(), $match);
+
+        $data = json_decode($match[1] ?? '', true);
+        $this->assertSame('https://schema.org', $data['@context'] ?? null);
+        $this->assertSame('GroceryStore', $data['@type'] ?? null);
+    }
+
     public function test_replaced_pages_redirect(): void
     {
         $this->get('/about')->assertRedirect('/#story');
