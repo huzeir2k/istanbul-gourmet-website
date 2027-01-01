@@ -1,11 +1,6 @@
 /* Import component styles first */
 @import './accessibility.css';
 @import './responsive.css';
-@import './home-page.css';
-@import './shop-page.css';
-@import './about-page.css';
-@import './contact-page.css';
-@import './product-detail.css';
 
 @tailwind base;
 @tailwind components;
@@ -13,7 +8,7 @@
 
 /* Global CSS Variables for Theme System */
 :root {
-  /* Brand Colors - Day Theme (Updated at runtime by themeService.js) */
+  /* Brand Colors - Day Theme */
   --color-primary: #f31e45;
   --color-secondary: #44c4d4;
   --color-background: #ffffff;
