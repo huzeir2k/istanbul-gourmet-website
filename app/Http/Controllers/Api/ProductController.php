@@ -66,12 +66,16 @@ class ProductController extends Controller
             $query->orderBy('name');
         }
 
-        $perPage = $request->query('per_page', 20);
+        // Between 1 and 100 per page, so one request can't ask for the whole table
+        $perPage = max(1, min(100, (int) $request->query('per_page', 20)));
         return $query->paginate($perPage);
     }
 
     public function show(Product $product)
     {
+        // Hidden products are left out of the list, so they can't be opened by id either
+        abort_unless($product->is_active, 404);
+
         return $product;
     }
 
