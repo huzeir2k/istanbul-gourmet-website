@@ -15,10 +15,12 @@
         {{ l.hello }}
       </button>
     </div>
+    <BuiltWith />
   </footer>
 </template>
 
 <script setup>
+import BuiltWith from './BuiltWith.vue';
 import { useLanguage } from '../composables/useLanguage.js';
 
 const { lang, languages, words, setLanguage } = useLanguage();

@@ -105,6 +105,10 @@ main:focus { outline: none; }
 .foot button[aria-pressed='true'] { text-decoration-line: underline; }
 .foot button:focus-visible { outline-color: #fff; }
 
+.built { flex: 1 0 100%; font-size: 15px; }
+.built span { white-space: nowrap; }
+.built svg { margin: 0 3px 0 2px; fill: currentColor; vertical-align: -3px; }
+
 /* Hero */
 .hero { background: var(--band); }
 .hero-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 48px; max-width: 1280px; margin: 0 auto; padding: 56px var(--gutter) 0; }

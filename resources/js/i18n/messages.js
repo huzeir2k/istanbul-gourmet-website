@@ -19,6 +19,9 @@ export const messages = {
     ui: {
       language: 'Language',
       dark: 'Dark mode',
+      built: 'Built with',
+      builtAnd: ', and',
+      builtEnd: '',
       shelves: 'Shelves',
       story: 'Our story',
       onShelves: 'On the shelves',
@@ -82,6 +85,9 @@ export const messages = {
     ui: {
       language: 'Langue',
       dark: 'Mode sombre',
+      built: 'Réalisé avec',
+      builtAnd: ' et',
+      builtEnd: '',
       shelves: 'Produits',
       story: 'Notre histoire',
       onShelves: 'En rayon',
@@ -145,6 +151,9 @@ export const messages = {
     ui: {
       language: 'Dil',
       dark: 'Koyu tema',
+      built: '',
+      builtAnd: ' ve',
+      builtEnd: 'ile yapıldı',
       shelves: 'Ürünler',
       story: 'Hikâyemiz',
       onShelves: 'Raflarda',
@@ -208,6 +217,9 @@ export const messages = {
     ui: {
       language: 'Jezik',
       dark: 'Tamni prikaz',
+      built: 'Napravljeno uz',
+      builtAnd: ' i',
+      builtEnd: '',
       shelves: 'Ponuda',
       story: 'Naša priča',
       onShelves: 'Na policama',
