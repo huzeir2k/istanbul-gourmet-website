@@ -35,6 +35,12 @@ class PublicSiteTest extends TestCase
         $this->assertSame('GroceryStore', $data['@type'] ?? null);
     }
 
+    public function test_saved_dark_mode_is_applied_before_the_page_is_drawn(): void
+    {
+        // If this ran after the styles and scripts, a dark page would flash white first.
+        $this->get('/')->assertSeeInOrder(["getItem('igm-theme')", 'rel="stylesheet"'], false);
+    }
+
     public function test_replaced_pages_redirect(): void
     {
         $this->get('/about')->assertRedirect('/#story');

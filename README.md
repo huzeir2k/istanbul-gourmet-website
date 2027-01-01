@@ -12,6 +12,7 @@ The website of Istanbul Gourmet Market, a Turkish and Balkan grocery at 6640 Tec
 
 - **Two pages.** A home page with the store's story, featured products and directions, and a Shelves page with everything the shop carries. The old About, Contact and product pages redirect to the right place.
 - **Four languages.** English, French, Turkish and Bosnian. The choice is remembered on the visitor's device, and product and department names are translated too.
+- **Light and dark.** A switch in the header shows a sun by day and the crescent and star after dark. Dark mode has its own night drawings of the bazaar, the Bosphorus and the patterns, and the choice is remembered on the visitor's device.
 - **Shelves by department.** Products are loaded from the site's own product list and can be filtered by department, such as bakery, drinks, sweets and pantry. Each one is drawn as an illustration in an arched niche.
 - **An animated bazaar scene.** The arch on the home page is built in layers and moves with GSAP as the page scrolls. Visitors who ask their system for less motion get a still picture.
 - **Ways to reach the shop.** Tap-to-call, email, and directions that open in Google Maps.

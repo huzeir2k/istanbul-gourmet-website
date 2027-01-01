@@ -18,6 +18,7 @@ export const messages = {
   en: {
     ui: {
       language: 'Language',
+      dark: 'Dark mode',
       shelves: 'Shelves',
       story: 'Our story',
       onShelves: 'On the shelves',
@@ -80,6 +81,7 @@ export const messages = {
   fr: {
     ui: {
       language: 'Langue',
+      dark: 'Mode sombre',
       shelves: 'Produits',
       story: 'Notre histoire',
       onShelves: 'En rayon',
@@ -142,6 +144,7 @@ export const messages = {
   tr: {
     ui: {
       language: 'Dil',
+      dark: 'Koyu tema',
       shelves: 'Ürünler',
       story: 'Hikâyemiz',
       onShelves: 'Raflarda',
@@ -204,6 +207,7 @@ export const messages = {
   bs: {
     ui: {
       language: 'Jezik',
+      dark: 'Tamni prikaz',
       shelves: 'Ponuda',
       story: 'Naša priča',
       onShelves: 'Na policama',

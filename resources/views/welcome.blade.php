@@ -21,12 +21,18 @@
     <meta property="twitter:description" content="Turkish and Balkan groceries at 6640 Tecumseh Rd E, Unit 140, Windsor, Ontario.">
     
     <!-- Accessibility -->
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light dark">
     
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ url()->current() }}">
     
     <title>Istanbul Gourmet Market | Windsor, Ontario</title>
+    <script>
+        // The visitor's saved choice, applied before anything is drawn. See useTheme.js.
+        try {
+            if (localStorage.getItem('igm-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch (e) {}
+    </script>
     @vite('resources/js/site.js')
 </head>
 <body>
