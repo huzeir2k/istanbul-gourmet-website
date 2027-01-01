@@ -21,7 +21,7 @@ class ProductController extends Controller
 
     public function index(Request $request)
     {
-        $query = Product::query()->where('is_active', true);
+        $query = Product::query()->with('category:id,name,slug')->where('is_active', true);
 
         // Text search
         if ($request->has('q') && $request->q) {

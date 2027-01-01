@@ -14,27 +14,14 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Serve the main Vue SPA for all public pages
-// The Vue router in App.vue will handle which page to display
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+// Public site. Both pages are drawn by the Vue app in resources/js/site.js
+Route::view('/', 'welcome')->name('home');
+Route::view('/shop', 'welcome')->name('shop');
 
-Route::get('/shop', function () {
-    return view('welcome');
-})->name('shop');
-
-Route::get('/about', function () {
-    return view('welcome');
-})->name('about');
-
-Route::get('/contact', function () {
-    return view('welcome');
-})->name('contact');
-
-Route::get('/products/{id}', function () {
-    return view('welcome');
-})->name('products.show');
+// Pages that the home and shelves pages replaced
+Route::redirect('/about', '/#story')->name('about');
+Route::redirect('/contact', '/#visit')->name('contact');
+Route::redirect('/products/{id}', '/shop')->name('products.show');
 
 // Dashboard (authenticated users only)
 Route::get('/dashboard', function () {
